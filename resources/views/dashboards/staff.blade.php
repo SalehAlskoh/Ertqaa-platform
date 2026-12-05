@@ -15,7 +15,9 @@
             ['label'=>'مراجعة الطلبات','url'=>route('admin.applications.index'),'icon'=>'file'],
             ['label'=>'إدارة الكورسات','url'=>route('admin.courses.index'),'icon'=>'book'],
             ['label'=>'المجموعات التدريبية','url'=>route('admin.training-groups.index'),'icon'=>'users'],
-            ['label'=>'إدارة المحاضرات','url'=>route('admin.lectures.index'),'icon'=>'calendar']
+            ['label'=>'إدارة المحاضرات','url'=>route('admin.lectures.index'),'icon'=>'calendar'],
+            ['label'=>'إعلانات المركز','url'=>route('admin.announcements.index'),'icon'=>'bell'],
+            ['label'=>'إعلانات الطلاب','url'=>route('admin.student-announcements.index'),'icon'=>'file']
         ]" />
         <div class="dashboard-columns">
             <div class="dashboard-main">
@@ -36,5 +38,9 @@
             </aside>
         </div>
         <x-dashboard-lectures :lectures="$todayLectures" title="محاضرات اليوم" description="حتى 6 محاضرات من جميع حالات اليوم. مؤشر المتابعة يحسب المجدولة فقط." :url="route('admin.lectures.index')" />
+        <div class="dashboard-announcement-sections">
+            <x-dashboard-announcements :announcements="$latestPublicAnnouncements" title="أحدث إعلانات المركز" :url="route('admin.announcements.index')" show-route="admin.announcements.show" management />
+            <x-dashboard-announcements :announcements="$latestStudentAnnouncements" title="أحدث إعلانات الطلاب" :url="route('admin.student-announcements.index')" show-route="admin.student-announcements.show" targeted management />
+        </div>
     </div>
 </x-layout>

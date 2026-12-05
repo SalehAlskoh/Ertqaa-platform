@@ -58,4 +58,8 @@
     @if($courses->hasPages())
         <div class="panel mt-5"><div class="pagination">{{ $courses->withQueryString()->links() }}</div></div>
     @endif
+    <section class="announcement-home-section" aria-labelledby="latest-announcements-title">
+        <div class="announcement-home-heading"><div><h2 id="latest-announcements-title">آخر أخبار المركز</h2><p>أحدث ثلاثة إعلانات منشورة كحد أقصى.</p></div><a class="text-link" href="{{ route('announcements.index') }}">جميع الإعلانات<x-icon name="arrow-left" :size="16" /></a></div>
+        <x-announcement-cards :announcements="$latestPublicAnnouncements" :heading-level="3" />
+    </section>
 </x-layout>

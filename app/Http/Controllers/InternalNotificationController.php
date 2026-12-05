@@ -10,6 +10,8 @@ class InternalNotificationController extends Controller
 {
     public function index(Request $request)
     {
+        $request->user()->loadMissing('roles');
+
         return view('notifications.index', ['notifications' => NotificationRecipient::where('user_id', $request->user()->id)->with('message')->latest('id')->paginate(15)]);
     }
 

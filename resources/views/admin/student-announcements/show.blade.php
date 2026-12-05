@@ -1,0 +1,5 @@
+<x-layout :title="$announcement->title">
+    <x-breadcrumbs :items="[['label'=>'إعلانات الطلاب','url'=>route('admin.student-announcements.index')],['label'=>'تفاصيل الإعلان']]" />
+    <x-page-heading title="مراجعة إعلان الطلاب" description="تحقق من الجمهور والمحتوى. نشر الحالة نفسها مرة أخرى لا يكرر إشعاراتها."><x-announcement-actions :announcement="$announcement" kind="student" :show-details="false" /></x-page-heading>
+    <div class="announcement-reading-layout"><x-announcement-content :announcement="$announcement" targeted management /><aside class="panel announcement-reading-aside"><h2>نطاق الوصول</h2><x-announcement-audience :announcement="$announcement" /><p>يُقرأ الإعلان وفق التسجيل النشط الحالي. الطلب المبدئي أو الحجز أو الإشعار السابق لا يمنح صلاحية الاطلاع بعد الانسحاب.</p><dl class="detail-list"><div><dt>أنشئ في</dt><dd><x-date :value="$announcement->created_at" /></dd></div><div><dt>آخر تحديث</dt><dd><x-date :value="$announcement->updated_at" /></dd></div></dl><p>يُرسل عند النشر إشعار داخلي عام دون نسخ محتوى الإعلان. تعديل إعلان منشور لا يرسل إشعارًا جديدًا تلقائيًا.</p></aside></div>
+</x-layout>

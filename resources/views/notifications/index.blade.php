@@ -1,5 +1,5 @@
 <x-layout title="الإشعارات">
-    <x-page-heading title="إشعاراتي" description="إشعارات حسابك داخل المنصة بشأن الطلبات والمحاضرات والتسجيل." />
+    <x-page-heading title="إشعاراتي" description="إشعارات حسابك داخل المنصة بشأن الطلبات والمحاضرات والتسجيل والإعلانات المتاحة." />
     @if($notifications->count())
         <div class="notification-list">
             @foreach($notifications as $notification)
@@ -11,7 +11,11 @@
                         @else
                             <span class="notification-unread">غير مقروء</span>
                         @endif
-                    </div></div>
+                    </div>
+                    @if($notification->message?->student_announcement_id)
+                        <a class="text-link notification-announcement-link" href="{{ route('student.announcements.show', $notification->message->student_announcement_id) }}">فتح الإعلان والتحقق من إمكانية الاطلاع<x-icon name="arrow-left" :size="15" /></a>
+                    @endif
+                    </div>
                     @if(!$notification->read_at)
                         @can('update', $notification)
                             <form action="{{ route('notifications.read', $notification) }}" method="post">

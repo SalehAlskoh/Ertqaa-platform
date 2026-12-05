@@ -171,3 +171,25 @@ window.addEventListener('pageshow', () => {
         form.removeAttribute('aria-busy');
     });
 });
+
+// Announcement targeting is one course OR one group; inactive fields are never submitted.
+document.querySelectorAll('[data-announcement-target]').forEach((select) => {
+    const form = select.closest('form');
+    if (!form) return;
+    const summary = form.querySelector('[data-announcement-audience-summary]');
+    const update = () => {
+        form.querySelectorAll('[data-announcement-audience]').forEach((pane) => {
+            const enabled = pane.dataset.announcementAudience === select.value;
+            pane.hidden = !enabled;
+            pane.querySelectorAll('select').forEach((field) => {
+                field.disabled = !enabled;
+                field.required = enabled;
+            });
+        });
+        if (summary) summary.textContent = select.value === 'course'
+            ? 'الطلاب أصحاب التسجيلات النشطة في أي مجموعة من الكورس المختار، دون تكرار الطالب.'
+            : 'الطلاب أصحاب التسجيلات النشطة في المجموعة المختارة فقط.';
+    };
+    select.addEventListener('change', update);
+    update();
+});

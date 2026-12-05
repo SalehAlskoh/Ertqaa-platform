@@ -4,6 +4,7 @@
         <nav class="primary-nav" id="primary-navigation" aria-label="التنقل الرئيسي">
             <a href="{{ route('courses.index') }}" class="nav-link" @if(request()->routeIs('courses.*')) aria-current="page" @endif>الكورسات</a>
             <a href="{{ route('groups.index') }}" class="nav-link" @if(request()->routeIs('groups.*')) aria-current="page" @endif>المجموعات التدريبية</a>
+            <a href="{{ route('announcements.index') }}" class="nav-link" @if(request()->routeIs('announcements.*')) aria-current="page" @endif>إعلانات المركز</a>
             @auth
                 <a href="{{ route('dashboard') }}" class="nav-link"><x-icon name="grid" :size="16" />لوحة التحكم</a>
             @endauth
@@ -13,10 +14,12 @@
             @can('teach')
                 <a href="{{ route('instructor.groups.index') }}" class="nav-link">مجموعاتي</a>
                 <a href="{{ route('instructor.profile') }}" class="nav-link">ملفي المهني</a>
+                <a href="{{ route('instructor.announcements.index') }}" class="nav-link">إعلانات مجموعاتي</a>
             @endcan
             @if(auth()->user()?->hasRole('student'))
                 <a href="{{ route('student.applications.index') }}" class="nav-link">طلباتي</a>
                 <a href="{{ route('student.enrollments.index') }}" class="nav-link">تسجيلاتي</a>
+                <a href="{{ route('student.announcements.index') }}" class="nav-link">إعلاناتي</a>
             @endif
         </nav>
         <div class="account-nav">

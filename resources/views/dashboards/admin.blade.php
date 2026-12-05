@@ -10,7 +10,10 @@
             ['label'=>'مراجعة الطلبات','url'=>route('admin.applications.index'),'icon'=>'file'],
             ['label'=>'إدارة المحاضرات','url'=>route('admin.lectures.index'),'icon'=>'calendar'],
             ['label'=>'المحاضرون','url'=>route('admin.instructors.index'),'icon'=>'user'],
-            ['label'=>'الموظفون','url'=>route('admin.staff.index'),'icon'=>'briefcase']
+            ['label'=>'الموظفون','url'=>route('admin.staff.index'),'icon'=>'briefcase'],
+            ['label'=>'حسابات الطلاب','url'=>route('admin.students.index'),'icon'=>'users'],
+            ['label'=>'إعلانات المركز','url'=>route('admin.announcements.index'),'icon'=>'bell'],
+            ['label'=>'إعلانات الطلاب','url'=>route('admin.student-announcements.index'),'icon'=>'file']
         ]" />
         <section class="stats-grid dashboard-stats" aria-label="مؤشرات المركز">
             <x-stat-card label="حسابات الطلاب النشطة" :value="$stats['active_students']" icon="users" note="حسابات بدور طالب؛ ليست عدد التسجيلات" />
@@ -75,5 +78,9 @@
                 <x-empty title="لا توجد مبالغ موثقة للعرض" description="تظهر سجلات التأكيد الحضوري الموثقة هنا، بما فيها التسجيل المجاني بقيمة صفر، دون تخمين بيانات تاريخية ناقصة." />
             @endif
         </x-dashboard-panel>
+        <div class="dashboard-announcement-sections">
+            <x-dashboard-announcements :announcements="$latestPublicAnnouncements" title="أحدث إعلانات المركز" :url="route('admin.announcements.index')" show-route="admin.announcements.show" management />
+            <x-dashboard-announcements :announcements="$latestStudentAnnouncements" title="أحدث إعلانات الطلاب" :url="route('admin.student-announcements.index')" show-route="admin.student-announcements.show" targeted management />
+        </div>
     </div>
 </x-layout>

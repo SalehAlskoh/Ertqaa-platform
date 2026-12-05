@@ -22,20 +22,25 @@
             <a class="sidebar-link" href="{{ route('admin.training-groups.index') }}" @if(request()->routeIs('admin.training-groups.*')) aria-current="page" @endif><x-icon name="users" /><span>المجموعات التدريبية</span></a>
             <a class="sidebar-link" href="{{ route('admin.lectures.index') }}" @if(request()->routeIs('admin.lectures.*')) aria-current="page" @endif><x-icon name="calendar" /><span>إدارة المحاضرات</span></a>
             <a class="sidebar-link" href="{{ route('admin.applications.index') }}" @if(request()->routeIs('admin.applications.*')) aria-current="page" @endif><x-icon name="file" /><span>طلبات التسجيل</span></a>
+            <a class="sidebar-link" href="{{ route('admin.announcements.index') }}" @if(request()->routeIs('admin.announcements.*')) aria-current="page" @endif><x-icon name="bell" /><span>إعلانات المركز</span></a>
+            <a class="sidebar-link" href="{{ route('admin.student-announcements.index') }}" @if(request()->routeIs('admin.student-announcements.*')) aria-current="page" @endif><x-icon name="file" /><span>إعلانات الطلاب</span></a>
         @endcan
         @can('manage-accounts')
             <a class="sidebar-link" href="{{ route('admin.instructors.index') }}" @if(request()->routeIs('admin.instructors.*')) aria-current="page" @endif><x-icon name="user" /><span>المحاضرون</span></a>
             <a class="sidebar-link" href="{{ route('admin.staff.index') }}" @if(request()->routeIs('admin.staff.*')) aria-current="page" @endif><x-icon name="briefcase" /><span>حسابات الموظفين</span></a>
+            <a class="sidebar-link" href="{{ route('admin.students.index') }}" @if(request()->routeIs('admin.students.*')) aria-current="page" @endif><x-icon name="users" /><span>حسابات الطلاب</span></a>
         @endcan
         @can('teach')
             <a class="sidebar-link" href="{{ route('instructor.groups.index') }}" @if(request()->routeIs('instructor.groups.*')) aria-current="page" @endif><x-icon name="users" /><span>مجموعاتي التدريبية</span></a>
             <a class="sidebar-link" href="{{ route('instructor.profile') }}" @if(request()->routeIs('instructor.profile')) aria-current="page" @endif><x-icon name="briefcase" /><span>ملفي المهني</span></a>
             <a class="sidebar-link" href="{{ route('instructor.lectures.index') }}" @if(request()->routeIs('instructor.lectures.*')) aria-current="page" @endif><x-icon name="calendar" /><span>محاضرات مجموعاتي</span></a>
+            <a class="sidebar-link" href="{{ route('instructor.announcements.index') }}" @if(request()->routeIs('instructor.announcements.*')) aria-current="page" @endif><x-icon name="bell" /><span>إعلانات مجموعاتي</span></a>
         @endcan
         @if(auth()->user()?->hasRole('student'))
             <a class="sidebar-link" href="{{ route('student.applications.index') }}" @if(request()->routeIs('student.applications.*')) aria-current="page" @endif><x-icon name="file" /><span>طلباتي</span></a>
             <a class="sidebar-link" href="{{ route('student.enrollments.index') }}" @if(request()->routeIs('student.enrollments.*')) aria-current="page" @endif><x-icon name="book" /><span>تسجيلاتي</span></a>
             <a class="sidebar-link" href="{{ route('student.lectures.index') }}" @if(request()->routeIs('student.lectures.*')) aria-current="page" @endif><x-icon name="calendar" /><span>محاضراتي</span></a>
+            <a class="sidebar-link" href="{{ route('student.announcements.index') }}" @if(request()->routeIs('student.announcements.*')) aria-current="page" @endif><x-icon name="bell" /><span>إعلاناتي</span></a>
         @endif
         <a class="sidebar-link" href="{{ route('notifications.index') }}" @if(request()->routeIs('notifications.*')) aria-current="page" @endif><x-icon name="bell" /><span>إشعاراتي</span></a>
     </nav>

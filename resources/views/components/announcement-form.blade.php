@@ -12,7 +12,7 @@
         @if($editing)
             @method('PUT')
         @endif
-        <x-form-section title="محتوى الإعلان" icon="file"><div class="form-grid"><div class="md:col-span-2"><x-input name="title" label="عنوان الإعلان" :value="$announcement->title" maxlength="200" required help="عنوان واضح لا يتجاوز 200 حرف." /></div><div class="md:col-span-2"><x-textarea name="body" label="نص الإعلان" :value="$announcement->body" rows="10" required help="نص عادي دون HTML. يحافظ العرض على فواصل الأسطر، والحد الأقصى 65535 بايت." /></div></div></x-form-section>
+        <x-form-section title="محتوى الإعلان" icon="file"><div class="form-grid"><div class="md:col-span-2"><x-input name="title" label="عنوان الإعلان" :value="$announcement->title" maxlength="200" required help="عنوان واضح لا يتجاوز 200 حرف." /></div><div class="md:col-span-2"><x-textarea name="body" label="نص الإعلان" :value="$announcement->body" rows="10" required help="نص عادي دون HTML. يحافظ العرض على فواصل الأسطر، والحد الأقصى 65000 بايت." /></div></div></x-form-section>
         @if($targeted)
             <x-form-section title="الجمهور المستهدف" icon="users">
                 <x-select name="target_type" label="نوع الجمهور" required data-announcement-target><option value="course" @selected($targetType === 'course')>طلاب كورس</option><option value="group" @selected($targetType === 'group')>طلاب مجموعة تدريبية</option></x-select>

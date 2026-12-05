@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\StudentAnnouncement;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -50,6 +51,10 @@ class IntendedRedirect
                 'staff.dashboard' => $gate->allows('dashboard-staff'),
                 'instructor.dashboard' => $gate->allows('dashboard-instructor'),
                 'student.dashboard' => $gate->allows('dashboard-student'),
+                'announcements.show' => $route->parameter('publicAnnouncement')->publication_status === 'published',
+                'student.announcements.show' => StudentAnnouncement::visibleToStudent($request->user())->whereKey($route->parameter('studentAnnouncement')->id)->exists(),
+                'instructor.announcements.show' => StudentAnnouncement::visibleToInstructor($request->user())->whereKey($route->parameter('studentAnnouncement')->id)->exists(),
+                'admin.students.show' => $route->parameter('student')->roles()->where('name', 'student')->exists(),
                 'lectures.show' => $gate->allows('view', $route->parameter('lecture')),
                 'student.applications.show' => $route->parameter('application')->student_user_id === $request->user()->id
                     && $gate->allows('view', $route->parameter('application')),
@@ -63,7 +68,7 @@ class IntendedRedirect
                     && $gate->allows('viewStudents', $group),
                 'courses.show' => (bool) $route->parameter('course')->is_published,
                 'groups.show' => $route->parameter('trainingGroup')->status === 'published' && $route->parameter('trainingGroup')->course->is_published,
-                'home', 'courses.index', 'groups.index', 'profile.edit', 'notifications.index', 'dashboard' => true,
+                'home', 'courses.index', 'groups.index', 'announcements.index', 'profile.edit', 'notifications.index', 'dashboard' => true,
                 // Other current management/list pages are protected by their existing route Gates.
                 default => $hasGate && is_string($name) && (str_starts_with($name, 'admin.') || str_starts_with($name, 'instructor.') || str_starts_with($name, 'student.')),
             };

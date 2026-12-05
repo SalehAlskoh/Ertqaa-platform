@@ -1,0 +1,4 @@
+<x-layout :title="$announcement->title">
+    <x-breadcrumbs :items="[['label'=>$area === 'instructor' ? 'إعلانات مجموعاتي' : 'إعلاناتي','url'=>route($area.'.announcements.index')],['label'=>'تفاصيل الإعلان']]" />
+    <div class="announcement-reading-layout"><x-announcement-content :announcement="$announcement" targeted /><aside class="panel announcement-reading-aside"><x-icon name="shield" :size="24" /><h2>إعلان ضمن نطاقك</h2><p>{{ $area === 'instructor' ? 'يمكنك قراءة هذا الإعلان لارتباطه بمجموعاتك الحالية. لا تتضمن هذه الصفحة إجراءات إنشاء أو تعديل.' : 'تُراجع صلاحية الوصول عند كل فتح للإعلان، وفق تسجيلاتك النشطة الحالية.' }}</p><a class="button button-secondary" href="{{ route($area.'.announcements.index') }}">{{ $area === 'instructor' ? 'إعلانات مجموعاتي' : 'العودة إلى إعلاناتي' }}</a><a class="text-link" href="{{ route($area.'.dashboard') }}">لوحة التحكم<x-icon name="arrow-left" :size="15" /></a></aside></div>
+</x-layout>

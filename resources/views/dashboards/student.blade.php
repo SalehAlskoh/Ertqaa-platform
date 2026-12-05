@@ -18,7 +18,8 @@
             ['label'=>'طلباتي','url'=>route('student.applications.index'),'icon'=>'file'],
             ['label'=>'تسجيلاتي','url'=>route('student.enrollments.index'),'icon'=>'check-circle'],
             ['label'=>'محاضراتي','url'=>route('student.lectures.index'),'icon'=>'calendar'],
-            ['label'=>'ملفي الشخصي','url'=>route('profile.edit'),'icon'=>'user']
+            ['label'=>'ملفي الشخصي','url'=>route('profile.edit'),'icon'=>'user'],
+            ['label'=>'إعلاناتي','url'=>route('student.announcements.index'),'icon'=>'file']
         ]" />
         <div class="dashboard-columns">
             <div class="dashboard-main">
@@ -43,6 +44,7 @@
             <aside class="dashboard-side" aria-label="حجوزاتي وإشعاراتي">
                 <x-dashboard-reservations :applications="$validOffers" title="بانتظار حضورك للمركز" description="أقرب 6 حجوزات صالحة لك كحد أقصى. راجع نهاية المهلة الفعلية لكل طلب." student />
                 <x-dashboard-notifications :notifications="$notifications" />
+                <x-dashboard-announcements :announcements="$announcements" title="أحدث إعلاناتي" :url="route('student.announcements.index')" show-route="student.announcements.show" targeted />
             </aside>
         </div>
     </div>

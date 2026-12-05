@@ -1,3 +1,22 @@
+# Ertqaa Platform
+
+## التشغيل المحلي على Windows
+
+من جذر المشروع، شغّل البيئة كاملة بهذا الأمر بعد تشغيل الكمبيوتر:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\start-ertqaa.ps1
+```
+
+يفحص السكربت MariaDB المستقلة على المنفذ **3308** ويشغّلها عند توقفها، ثم يتحقق من اتصال Laravel بقاعدة البيانات ويشغّل خادم المشروع على **8000** عند الحاجة. يعيد استخدام الخدمات العاملة دون تكرار العمليات.
+
+افتح المنصة: http://127.0.0.1:8000
+
+MariaDB المحلية ليست خدمة تبدأ تلقائيًا مع Windows؛ أعد أمر التشغيل بعد إعادة تشغيل الجهاز أو توقف الخدمات. تفاصيل البيئة والتشخيص في [دليل التشغيل المحلي](docs/LOCAL_DEVELOPMENT.md).
+
+---
+
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">

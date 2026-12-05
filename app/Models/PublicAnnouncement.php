@@ -19,7 +19,7 @@ class PublicAnnouncement extends Model
             return null;
         }
 
-        return asset('storage/'.$path);
+        return route('announcements.image', $this);
     }
 
     protected function casts(): array

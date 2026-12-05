@@ -14,7 +14,8 @@
             ['label'=>'جميع مجموعاتي','url'=>route('instructor.groups.index'),'icon'=>'users'],
             ['label'=>'محاضرات مجموعاتي','url'=>route('instructor.lectures.index'),'icon'=>'calendar'],
             ['label'=>'إشعاراتي','url'=>route('notifications.index'),'icon'=>'bell'],
-            ['label'=>'ملفي المهني','url'=>route('instructor.profile'),'icon'=>'briefcase']
+            ['label'=>'ملفي المهني','url'=>route('instructor.profile'),'icon'=>'briefcase'],
+            ['label'=>'إعلانات مجموعاتي','url'=>route('instructor.announcements.index'),'icon'=>'file']
         ]" />
         <div class="dashboard-columns">
             <div class="dashboard-main">
@@ -40,6 +41,7 @@
             </div>
             <aside class="dashboard-side" aria-label="إشعارات المحاضر">
                 <x-dashboard-notifications :notifications="$notifications" />
+                <x-dashboard-announcements :announcements="$announcements" title="إعلانات مجموعاتي" :url="route('instructor.announcements.index')" show-route="instructor.announcements.show" targeted />
             </aside>
         </div>
     </div>

@@ -17,7 +17,7 @@ class AnnouncementService
     public function savePublic(User $actor, array $data, ?PublicAnnouncement $announcement = null, ?UploadedFile $image = null): PublicAnnouncement
     {
         Gate::forUser($actor)->authorize($announcement ? 'update' : 'create', $announcement ?? PublicAnnouncement::class);
-        $imagePath = $image?->store('announcements', 'public');
+        $imagePath = $image?->store('announcements', 'local');
         if ($image !== null && ! $imagePath) {
             throw ValidationException::withMessages(['image' => 'تعذر حفظ الصورة. تحقق من صلاحية مجلد التخزين ثم أعد المحاولة.']);
         }

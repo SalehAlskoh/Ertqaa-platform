@@ -7,6 +7,8 @@ use App\Models\Enrollment;
 use App\Models\EnrollmentApplication;
 use App\Models\Lecture;
 use App\Models\NotificationRecipient;
+use App\Models\PublicAnnouncement;
+use App\Models\StudentAnnouncement;
 use App\Models\TrainingGroup;
 use App\Models\User;
 use Carbon\CarbonImmutable;
@@ -58,6 +60,14 @@ class DashboardDataService
         ];
     }
 
+    private function administrativeAnnouncements(): array
+    {
+        return [
+            'latestPublicAnnouncements' => PublicAnnouncement::with('author')->latest('id')->limit(5)->get(),
+            'latestStudentAnnouncements' => StudentAnnouncement::with(['author', 'course', 'trainingGroup.course'])->latest('id')->limit(5)->get(),
+        ];
+    }
+
     public function admin(): array
     {
         $at = CarbonImmutable::now('UTC');
@@ -65,7 +75,7 @@ class DashboardDataService
         $statusCounts = TrainingGroup::select('status')->selectRaw('COUNT(*) as total')->groupBy('status')->pluck('total', 'status')->map(fn ($count) => (int) $count)->all();
         $capacityQuery = $this->groups->withOccupancy(TrainingGroup::query(), $at)->whereIn('status', ['published', 'in_progress']);
 
-        return $this->operational($at) + [
+        return $this->operational($at) + $this->administrativeAnnouncements() + [
             'stats' => [
                 'active_students' => User::where('is_active', true)->whereHas('roles', fn ($q) => $q->where('name', 'student'))->count(),
                 'published_courses' => Course::where('is_published', true)->count(),
@@ -91,7 +101,7 @@ class DashboardDataService
         $at = CarbonImmutable::now('UTC');
         [$start, $end] = $this->dayWindow($at);
 
-        return $this->operational($at) + [
+        return $this->operational($at) + $this->administrativeAnnouncements() + [
             'stats' => [
                 'pending_applications' => EnrollmentApplication::where('status', 'pending')->count(),
                 'valid_reservations' => $this->reservations($at)->count(),
@@ -127,6 +137,7 @@ class DashboardDataService
             'myGroups' => $this->groups->withOccupancy(TrainingGroup::with('course')->where('instructor_user_id', $user->id), $at)->latest('id')->limit(self::ROW_LIMIT)->get(),
             'upcomingLectures' => $upcoming->orderBy('starts_at')->orderBy('id')->limit(self::ROW_LIMIT)->get(),
             'notifications' => $this->notifications($user),
+            'announcements' => StudentAnnouncement::visibleToInstructor($user)->with(['author', 'course', 'trainingGroup.course'])->orderByDesc('published_at')->orderByDesc('id')->limit(5)->get(),
         ];
     }
 
@@ -152,6 +163,7 @@ class DashboardDataService
             'activeEnrollments' => $enrollments->with(['application.trainingGroup.course', 'application.trainingGroup.instructor.user'])->latest('enrolled_at')->orderByDesc('id')->limit(self::ROW_LIMIT)->get(),
             'upcomingLectures' => $lectures->orderBy('starts_at')->orderBy('id')->limit(self::ROW_LIMIT)->get(),
             'notifications' => $this->notifications($user),
+            'announcements' => StudentAnnouncement::visibleToStudent($user)->with(['author', 'course', 'trainingGroup.course'])->orderByDesc('published_at')->orderByDesc('id')->limit(5)->get(),
         ];
     }
 }

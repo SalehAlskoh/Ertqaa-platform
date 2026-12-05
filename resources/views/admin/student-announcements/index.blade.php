@@ -1,0 +1,17 @@
+<x-layout title="إدارة إعلانات الطلاب">
+    <x-breadcrumbs :items="[['label'=>'إدارة إعلانات الطلاب']]" />
+    <x-page-heading title="إعلانات الطلاب" description="محتوى خاص بالمسجلين فعليًا، يستهدف كورسًا أو مجموعة تدريبية واحدة."><a class="button" href="{{ route('admin.student-announcements.create') }}"><x-icon name="plus" :size="18" />إضافة إعلان للطلاب</a></x-page-heading>
+    <div class="notice notice-info"><x-icon name="shield" /><p>الطلبات المبدئية والحجوزات المؤقتة لا تمنح الوصول. يُعاد التحقق من التسجيل النشط عند فتح الإعلان، حتى لو تلقى الطالب إشعارًا سابقًا.</p></div>
+    <section class="filter-panel" aria-label="البحث وتصفية إعلانات الطلاب"><form class="filters" action="{{ route('admin.student-announcements.index') }}" method="get"><div class="field search-field"><label class="field-label" for="q">البحث</label><div class="input-with-icon"><x-icon name="search" :size="18" /><input class="input" id="q" name="q" value="{{ request('q') }}" maxlength="200" placeholder="العنوان أو المحتوى…"></div></div><div class="field"><label class="field-label" for="status">حالة النشر</label><select class="input" name="status" id="status"><option value="">جميع الحالات</option>@foreach(['draft'=>'مسودة','published'=>'منشور','scheduled'=>'نشر مستقبلي'] as $value=>$label)<option value="{{ $value }}" @selected(request('status') === $value)>{{ $label }}</option>@endforeach</select></div><div class="field"><label class="field-label" for="target_type">نطاق الإعلان</label><select class="input" name="target_type" id="target_type"><option value="">جميع النطاقات</option><option value="course" @selected(request('target_type') === 'course')>كورس</option><option value="group" @selected(request('target_type') === 'group')>مجموعة</option></select></div><div class="filter-actions"><button class="button" type="submit"><x-icon name="filter" :size="17" />تصفية</button>@if(request()->hasAny(['q','status','target_type']))<a class="button button-secondary" href="{{ route('admin.student-announcements.index') }}">مسح التصفية</a>@endif</div></form></section>
+    @if($announcements->count())
+        <x-data-table title="سجل إعلانات الطلاب" :count="$announcements->total()" label="الإعلانات الموجهة المطابقة للتصفية ونطاق كل إعلان وحالته" class="announcement-management-table">
+            <x-slot:head><tr><th scope="col">العنوان والجمهور</th><th scope="col">المسؤول</th><th scope="col">الحالة</th><th scope="col">النشر · طرابلس</th><th scope="col">الإجراءات</th></tr></x-slot:head>
+            @foreach($announcements as $announcement)<tr><td class="announcement-title-cell"><a class="table-primary" href="{{ route('admin.student-announcements.show', $announcement) }}">{{ $announcement->title }}</a><p class="table-secondary"><x-announcement-audience :announcement="$announcement" /></p></td><td>{{ $announcement->author?->name }}</td><td><x-announcement-status :announcement="$announcement" /></td><td><x-date :value="$announcement->published_at" /></td><td><x-announcement-actions :announcement="$announcement" kind="student" /></td></tr>@endforeach
+            <x-slot:pagination>
+                {{ $announcements->links() }}
+            </x-slot:pagination>
+        </x-data-table>
+    @else
+        <section class="panel"><x-empty title="لا توجد إعلانات طلاب مطابقة" description="أضف إعلانًا موجّهًا أو غيّر خيارات التصفية."><a class="button button-secondary" href="{{ route('admin.student-announcements.create') }}">إضافة إعلان للطلاب</a></x-empty></section>
+    @endif
+</x-layout>

@@ -1,0 +1,9 @@
+<x-layout :title="$area === 'instructor' ? 'إعلانات مجموعاتي' : 'إعلاناتي'">
+    <x-breadcrumbs :items="[['label'=>$area === 'instructor' ? 'إعلانات مجموعاتي' : 'إعلاناتي']]" />
+    <x-page-heading :title="$area === 'instructor' ? 'إعلانات مجموعاتك' : 'إعلاناتك الدراسية'" :description="$area === 'instructor' ? 'الإعلانات المنشورة المرتبطة بالمجموعات المسندة إليك وكورساتها، للقراءة فقط.' : 'الإعلانات المنشورة لكورسات ومجموعات تسجيلاتك النشطة فقط.'" />
+    <div class="notice notice-info announcement-protected-note"><x-icon name="shield" /><p>{{ $area === 'instructor' ? 'هذه مساحة قراءة. إدارة الإعلانات متاحة للإدارة المخوّلة من صفحاتها المخصصة.' : 'التسجيل النشط هو أساس الوصول؛ لا تظهر إعلانات مجموعة بعد الانسحاب منها ما لم يكن لديك تسجيل نشط آخر يحقق نطاق الإعلان.' }}</p></div>
+    <section class="filter-panel" aria-label="البحث في الإعلانات المتاحة"><form class="filters" action="{{ route($area.'.announcements.index') }}" method="get"><div class="field search-field"><label class="field-label" for="q">البحث في إعلاناتك</label><div class="input-with-icon"><x-icon name="search" :size="18" /><input class="input" name="q" id="q" value="{{ request('q') }}" maxlength="200" placeholder="العنوان أو المحتوى…"></div></div><div class="filter-actions"><button class="button" type="submit"><x-icon name="search" :size="17" />بحث</button>@if(request()->filled('q'))<a class="button button-secondary" href="{{ route($area.'.announcements.index') }}">مسح البحث</a>@endif</div></form></section>
+    <div class="public-results-bar"><h2>الإعلانات المتاحة <span class="result-count">{{ $announcements->total() }}</span></h2><p>بحسب نطاقك وخيارات البحث الحالية</p></div>
+    <x-announcement-cards :announcements="$announcements" :route-name="$area.'.announcements.show'" targeted />
+    @if($announcements->hasPages())<div class="panel mt-5"><div class="pagination">{{ $announcements->links() }}</div></div>@endif
+</x-layout>

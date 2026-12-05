@@ -12,6 +12,8 @@ class ProfileController extends Controller
 {
     public function edit(Request $r)
     {
+        $r->user()->loadMissing('roles');
+
         return view('profile.edit', ['user' => $r->user(), 'studentProfile' => $r->user()->studentProfile]);
     }
 

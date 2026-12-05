@@ -9,6 +9,9 @@
                     </div>
                     <p>{{ \Illuminate\Support\Str::limit($notification->message?->body ?? '', 180) }}</p>
                     <x-date :value="$notification->message?->created_at" />
+                    @if($notification->message?->student_announcement_id)
+                        <a class="text-link notification-announcement-link" href="{{ route('student.announcements.show', $notification->message->student_announcement_id) }}">فتح الإعلان<x-icon name="arrow-left" :size="14" /></a>
+                    @endif
                 </article>
             @endforeach
         </div>
